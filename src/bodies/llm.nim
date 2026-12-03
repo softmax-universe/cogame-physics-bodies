@@ -17,7 +17,7 @@ import sim_types, intents, prompts
 const
   AnthropicUrl = "https://api.anthropic.com/v1/messages"
   AnthropicVersion = "2023-06-01"
-  DefaultSidecarModel* = "anthropic/claude-haiku-4.5"
+  DefaultSidecarModel* = "anthropic/claude-haiku-5.5"
   DefaultAnthropicModel* = "claude-haiku-4-5-20251001"
 
 type
