@@ -89,7 +89,7 @@ createThread(serverThread2, serveProc2)
 server2.waitUntilReady()
 
 putEnv("COWORLD_LLM_ENDPOINT", "http://127.0.0.1:8791")
-putEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5")
+putEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5")
 
 proc freshEngine(sim: SimServer, prompts = true): DecisionEngine =
   result = initDecisionEngine(sim, PromptSelection())
