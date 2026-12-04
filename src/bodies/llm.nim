@@ -96,6 +96,8 @@ proc requestFor*(client: LlmClient, system, user: string, slot: int):
     headers["x-api-key"] = client.apiKey
     result.url = AnthropicUrl
   result.headers = headers
+  if client.model == "anthropic/claude-haiku-5.5":
+    body["thinking"] = %*{"type": "disabled"}
   result.body = $body
 
 proc textOf*(client: LlmClient, response: Response, error, url: string): string =
