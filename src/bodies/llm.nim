@@ -96,6 +96,17 @@ proc requestFor*(client: LlmClient, system, user: string, slot: int):
     headers["x-api-key"] = client.apiKey
     result.url = AnthropicUrl
   result.headers = headers
+  if client.model == "anthropic/claude-haiku-5.5":
+    body["thinking"] = %*{"type": "disabled"}
+    body["output_config"] = %*{"format": {"type": "json_schema", "schema": {
+      "type": "object", "additionalProperties": false, "required": ["stance"], "properties": {
+        "stance": {"type": "string", "enum": ["charge", "brace", "circle", "lift", "retreat", "centre"]},
+        "aim": {"type": "string", "enum": ["foe", "centre", "bearing"]}, "bearing_deg": {"type": "integer"},
+        "aggression": {"type": "integer", "minimum": 0, "maximum": 10},
+        "posture_bias": {"type": "string", "enum": ["low", "even", "high", "auto"]},
+        "lead_ticks": {"type": "integer", "minimum": 0, "maximum": 24},
+        "circle_dir": {"type": "integer", "enum": [-1, 1]}, "note": {"type": "string"},
+        "say": {"type": "string"}}}}}
   result.body = $body
 
 proc textOf*(client: LlmClient, response: Response, error, url: string): string =
